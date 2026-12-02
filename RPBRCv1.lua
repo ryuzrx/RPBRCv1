@@ -127,45 +127,45 @@ Rayfield = rayResult
 
 -- monochrome: white accents, near-black surfaces, no saturated colour anywhere
 local MONO = {
-    TextColor = Color3.fromRGB(238, 238, 238),
+    TextColor = Color3.fromRGB(245, 245, 246),
 
-    Background = Color3.fromRGB(10, 10, 11),
-    Topbar     = Color3.fromRGB(16, 16, 17),
+    Background = Color3.fromRGB(6, 6, 7),
+    Topbar     = Color3.fromRGB(11, 11, 13),
     Shadow     = Color3.fromRGB(0, 0, 0),
 
-    NotificationBackground        = Color3.fromRGB(14, 14, 15),
-    NotificationActionsBackground = Color3.fromRGB(236, 236, 236),
+    NotificationBackground        = Color3.fromRGB(13, 13, 15),
+    NotificationActionsBackground = Color3.fromRGB(245, 245, 246),
 
-    TabBackground         = Color3.fromRGB(18, 18, 19),
-    TabStroke             = Color3.fromRGB(40, 40, 42),
-    TabBackgroundSelected = Color3.fromRGB(236, 236, 236),
-    TabTextColor          = Color3.fromRGB(165, 165, 170),
-    SelectedTabTextColor  = Color3.fromRGB(10, 10, 11),
+    TabBackground         = Color3.fromRGB(13, 13, 15),
+    TabStroke             = Color3.fromRGB(27, 27, 30),
+    TabBackgroundSelected = Color3.fromRGB(245, 245, 246),
+    TabTextColor          = Color3.fromRGB(142, 142, 148),
+    SelectedTabTextColor  = Color3.fromRGB(8, 8, 10),
 
-    ElementBackground      = Color3.fromRGB(18, 18, 19),
-    ElementBackgroundHover = Color3.fromRGB(26, 26, 28),
-    SecondaryElementBackground = Color3.fromRGB(14, 14, 15),
-    ElementStroke          = Color3.fromRGB(38, 38, 40),
-    SecondaryElementStroke = Color3.fromRGB(30, 30, 32),
+    ElementBackground      = Color3.fromRGB(13, 13, 15),
+    ElementBackgroundHover = Color3.fromRGB(19, 19, 22),
+    SecondaryElementBackground = Color3.fromRGB(19, 19, 22),
+    ElementStroke          = Color3.fromRGB(27, 27, 30),
+    SecondaryElementStroke = Color3.fromRGB(41, 41, 45),
 
-    SliderBackground = Color3.fromRGB(42, 42, 45),
-    SliderProgress   = Color3.fromRGB(236, 236, 236),
-    SliderStroke     = Color3.fromRGB(255, 255, 255),
+    SliderBackground = Color3.fromRGB(41, 41, 45),
+    SliderProgress   = Color3.fromRGB(245, 245, 246),
+    SliderStroke     = Color3.fromRGB(245, 245, 246),
 
-    ToggleBackground          = Color3.fromRGB(28, 28, 30),
-    ToggleEnabled             = Color3.fromRGB(236, 236, 236),
-    ToggleDisabled            = Color3.fromRGB(72, 72, 76),
-    ToggleEnabledStroke       = Color3.fromRGB(255, 255, 255),
-    ToggleDisabledStroke      = Color3.fromRGB(92, 92, 96),
-    ToggleEnabledOuterStroke  = Color3.fromRGB(128, 128, 132),
-    ToggleDisabledOuterStroke = Color3.fromRGB(60, 60, 64),
+    ToggleBackground          = Color3.fromRGB(28, 28, 32),
+    ToggleEnabled             = Color3.fromRGB(245, 245, 246),
+    ToggleDisabled            = Color3.fromRGB(76, 76, 82),
+    ToggleEnabledStroke       = Color3.fromRGB(245, 245, 246),
+    ToggleDisabledStroke      = Color3.fromRGB(41, 41, 45),
+    ToggleEnabledOuterStroke  = Color3.fromRGB(142, 142, 148),
+    ToggleDisabledOuterStroke = Color3.fromRGB(41, 41, 45),
 
-    DropdownSelected   = Color3.fromRGB(30, 30, 32),
-    DropdownUnselected = Color3.fromRGB(16, 16, 17),
+    DropdownSelected   = Color3.fromRGB(19, 19, 22),
+    DropdownUnselected = Color3.fromRGB(13, 13, 15),
 
-    InputBackground = Color3.fromRGB(14, 14, 15),
-    InputStroke     = Color3.fromRGB(42, 42, 45),
-    PlaceholderColor = Color3.fromRGB(148, 148, 152),
+    InputBackground = Color3.fromRGB(8, 8, 10),
+    InputStroke     = Color3.fromRGB(41, 41, 45),
+    PlaceholderColor = Color3.fromRGB(142, 142, 148),
 }
 
 local Window = Rayfield:CreateWindow({
