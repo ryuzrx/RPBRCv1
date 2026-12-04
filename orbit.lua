@@ -12,6 +12,11 @@ local Players    = game:GetService("Players")
 local UIS        = game:GetService("UserInputService")
 local Tween      = game:GetService("TweenService")
 local LocalPlayer = Players.LocalPlayer
+while not LocalPlayer do
+    Players:GetPropertyChangedSignal("LocalPlayer"):Wait()
+    LocalPlayer = Players.LocalPlayer
+end
+print("[RPBRC orbit] booting")
 
 -----------------------------------------------------------------------------
 -- design constants (measured from the reference)
@@ -105,12 +110,14 @@ local function text(parent, props)
 end
 
 local function hudParent()
-    local p = LocalPlayer:WaitForChild("PlayerGui")
-    pcall(function()
-        if gethui then p = gethui()
-        elseif game:GetService("CoreGui") then p = game:GetService("CoreGui") end
-    end)
-    return p
+    local candidates = {}
+    pcall(function() if gethui then table.insert(candidates, gethui()) end end)
+    pcall(function() table.insert(candidates, game:GetService("CoreGui")) end)
+    table.insert(candidates, LocalPlayer:WaitForChild("PlayerGui"))
+    for _, c in ipairs(candidates) do
+        if c ~= nil and typeof(c) == "Instance" then return c end
+    end
+    return LocalPlayer:WaitForChild("PlayerGui")
 end
 
 -- the comma / tomoe mark, built from a ball plus a swept tail
@@ -195,11 +202,29 @@ local gui = new("ScreenGui", {
     IgnoreGuiInset = true,
     DisplayOrder = 9999,
     ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
-}, hudParent())
+})
+
+-- Parenting to CoreGui can be silently ignored by some executors. Set it,
+-- then verify, then fall back to PlayerGui if the GUI ended up orphaned.
+do
+    local target = hudParent()
+    pcall(function() gui.Parent = target end)
+    if gui.Parent == nil then
+        pcall(function() gui.Parent = LocalPlayer:WaitForChild("PlayerGui") end)
+    end
+    if gui.Parent == nil then
+        pcall(function() gui.Parent = game:GetService("CoreGui") end)
+    end
+    if gui.Parent == nil then
+        warn("[RPBRC orbit] could not attach the ScreenGui to any parent")
+    end
+end
+gui.Enabled = true
 pcall(function()
     if syn and syn.protect_gui then syn.protect_gui(gui) elseif protectgui then protectgui(gui) end
 end)
 
+local guiEnabled = true
 local root = new("Frame", {
     Size = UDim2.fromOffset(DW, DH),
     BackgroundColor3 = BLACK,
@@ -210,9 +235,16 @@ local root = new("Frame", {
 }, gui)
 
 local scale = new("UIScale", {}, root)
+local function viewport()
+    local vp = Vector2.new(1280, 720)
+    pcall(function() vp = workspace.CurrentCamera.ViewportSize end)
+    return vp
+end
 local function fit()
-    local vp = workspace.CurrentCamera and workspace.CurrentCamera.ViewportSize or Vector2.new(1280, 720)
-    scale.Scale = math.min(vp.X / DW, vp.Y / DH)
+    local vp = viewport()
+    local s = math.min(vp.X / DW, vp.Y / DH)
+    if s ~= s or s <= 0.05 then s = 1 end -- NaN or a camera that is not ready yet
+    scale.Scale = s
 end
 fit()
 if workspace.CurrentCamera then
@@ -1036,6 +1068,26 @@ buildRows()
 renderCard(state.module)
 capTitle.Text = PATHS[state.path].title
 card.Visible = true
+
+local okBuild, buildErr = pcall(function()
+    buildRows()
+    renderCard(state.module)
+    capTitle.Text = PATHS[state.path].title
+    card.Visible = true
+end)
+if not okBuild then
+    warn("[RPBRC orbit] build failed: " .. tostring(buildErr))
+end
+
+local vp = viewport()
+print(("[RPBRC orbit] ready · parent=%s · viewport=%dx%d · scale=%.2f · rows=%d")
+    :format(tostring(gui.Parent and gui.Parent.Name), vp.X, vp.Y, scale.Scale, #rowNodes))
+
+pcall(function()
+    game:GetService("StarterGui"):SetCore("SendNotification", {
+        Title = "RPBRC orbit", Text = "Loaded — F9 toggles the menu", Duration = 4,
+    })
+end)
 
 local function unload()
     pcall(function() gui:Destroy() end)
